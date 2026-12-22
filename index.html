@@ -1,26 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b14"><title>Nexus AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Nexus AI</title>
 <script src="https://js.puter.com/v2/"></script>
 <style>
 :root{--bg:#080b14;--panel:#111a2a;--line:#29364d;--muted:#9aa8bf;--purple:#9b87ff;--cyan:#55dfd0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#302454,transparent 38%),var(--bg);color:#f4f6ff;font:15px system-ui,Arial;min-height:100vh}.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:18px}.brand{font-weight:900;letter-spacing:3px}.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#101323;width:38px;height:38px;border-radius:11px;margin-right:9px}.tag{color:#bdc9dc;border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:12px}.hero{margin:42px 0 28px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:10px 0}.grad{background:linear-gradient(90deg,#ad9fff,var(--cyan));color:transparent;background-clip:text}.hero p,.muted{color:var(--muted);line-height:1.6}.hero p{max-width:600px}.layout{display:grid;grid-template-columns:220px 1fr;gap:16px}.side,.main{background:var(--panel);border:1px solid var(--line);border-radius:18px}.side{padding:12px;height:max-content}.side button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#b5c1d5;padding:12px;border-radius:10px;margin:3px 0;cursor:pointer}.side button.active,.side button:hover{background:#292548;color:white}.main{padding:24px;min-height:470px}.main h2{margin:0 0 5px}.muted{font-size:13px}.label{display:block;margin:20px 0 8px;color:#c3cde0;font-size:11px;font-weight:800;letter-spacing:1.3px}textarea{width:100%;min-height:140px;background:#0a1220;border:1px solid #33415a;border-radius:12px;padding:14px;color:white;font:inherit;resize:vertical}textarea:focus{outline:1px solid var(--purple)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.go{background:linear-gradient(120deg,var(--purple),var(--cyan));border:0;border-radius:10px;padding:12px 18px;font-weight:800;color:#101323;cursor:pointer}.go:disabled{opacity:.5}.clear{background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:#bdc9dc}.status{font-size:12px;color:var(--muted)}.out{white-space:pre-wrap;line-height:1.7;background:#0a1220;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:16px;min-height:90px;overflow-wrap:anywhere}.out img{max-width:100%;border-radius:12px;display:block;margin-top:10px}.hint,.foot{color:#8190a8;font-size:11px;line-height:1.5}.foot{text-align:center;padding:25px}@media(max-width:700px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:4px}.side button{margin:0;padding:10px;font-size:13px}.main{padding:17px}.hero{margin:30px 0 22px}.tag{display:none}}
-</style></head>
-<body><div class="wrap">
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#302454,transparent 38%),var(--bg);color:#f4f6ff;font:15px system-ui,Arial;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:18px}
+.brand{font-weight:900;letter-spacing:3px}
+.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#101323;width:38px;height:38px;border-radius:11px;margin-right:9px}
+.tag{color:#bdc9dc;border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:12px}
+.hero{margin:42px 0 28px}
+.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:800}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:10px 0}
+.grad{background:linear-gradient(90deg,#ad9fff,var(--cyan));color:transparent;background-clip:text}
+.hero p,.muted{color:var(--muted);line-height:1.6}
+.hero p{max-width:600px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px}
+.side,.main{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.side{padding:12px;height:max-content}
+.side button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#b5c1d5;padding:12px;border-radius:10px;margin:3px 0;cursor:pointer}
+.side button.active,.side button:hover{background:#292548;color:white}
+.main{padding:24px;min-height:470px}
+.main h2{margin:0 0 5px}
+.muted{font-size:13px}
+.label{display:block;margin:20px 0 8px;color:#c3cde0;font-size:11px;font-weight:800;letter-spacing:1.3px}
+textarea{width:100%;min-height:140px;background:#0a1220;border:1px solid #33415a;border-radius:12px;padding:14px;color:white;font:inherit;resize:vertical}
+textarea:focus{outline:1px solid var(--purple)}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.go{background:linear-gradient(120deg,var(--purple),var(--cyan));border:0;border-radius:10px;padding:12px 18px;font-weight:800;color:#101323;cursor:pointer}
+.go:disabled{opacity:.5}
+.clear{background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:#bdc9dc}
+.status{font-size:12px;color:var(--muted)}
+.out{white-space:pre-wrap;line-height:1.7;background:#0a1220;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:16px;min-height:90px;overflow-wrap:anywhere}
+.out img{max-width:100%;border-radius:12px;display:block;margin-top:10px}
+.out strong{font-weight:800;color:#fff}
+.hint,.foot{color:#8190a8;font-size:11px;line-height:1.5}
+.foot{text-align:center;padding:25px}
+@media(max-width:700px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:4px}.side button{margin:0;padding:10px;font-size:13px}.main{padding:17px}.hero{margin:30px 0 22px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
 <header class="top"><div class="brand"><span class="logo">N</span>NEXUS AI</div><span class="tag">YOUR ALL-IN-ONE AI WORKSPACE</span></header>
 <section class="hero"><div class="eyebrow">THINK · CREATE · LEARN</div><h1>One space. <span class="grad">More possibilities.</span></h1><p>Ask questions, get help with schoolwork, write, code, translate, research ideas, and create images — all in one place.</p></section>
-<div class="layout"><nav class="side" id="nav">
-<button class="active" data-id="chat">✦　AI Chat</button><button data-id="homework">📚　Homework Helper</button><button data-id="writing">✍️　Writing Assistant</button><button data-id="coding">⌘　Coding Assistant</button><button data-id="translate">🌐　Translator</button><button data-id="research">⌕　Research Assistant</button><button data-id="image">🎨　AI Image Creator</button>
-</nav><main class="main"><h2 id="heading">AI Chat</h2><div class="muted" id="sub">Ask anything and explore ideas with your AI assistant.</div>
-<label class="label" id="promptLabel" for="prompt">YOUR MESSAGE</label><textarea id="prompt" placeholder="What would you like to know?"></textarea>
+<div class="layout">
+<nav class="side" id="nav">
+<button class="active" data-id="chat">✦　AI Chat</button>
+<button data-id="homework">📚　Homework Helper</button>
+<button data-id="writing">✍️　Writing Assistant</button>
+<button data-id="coding">⌘　Coding Assistant</button>
+<button data-id="translate">🌐　Translator</button>
+<button data-id="research">⌕　Research Assistant</button>
+<button data-id="image">🎨　AI Image Creator</button>
+</nav>
+<main class="main">
+<h2 id="heading">AI Chat</h2>
+<div class="muted" id="sub">Ask anything and explore ideas with your AI assistant.</div>
+<label class="label" id="promptLabel" for="prompt">YOUR MESSAGE</label>
+<textarea id="prompt" placeholder="What would you like to know?"></textarea>
 <div class="actions"><button class="go" id="run">Send ↗</button><button class="clear" id="clear">Clear</button><span class="status" id="status" aria-live="polite"></span></div>
-<div class="out" id="out" aria-live="polite"></div><p class="hint">AI is powered by Puter. The first time you use it, Puter may ask you to sign in. AI usage is subject to Puter's account limits and terms.</main></div>
-<footer class="foot">NEXUS AI · Built to bring your ideas together</footer></div>
+<div class="out" id="out" aria-live="polite"></div>
+<p class="hint">AI is powered by Puter. The first time you use it, Puter may ask you to sign in. AI usage is subject to Puter's account limits and terms.</p>
+</main>
+</div>
+<footer class="foot">NEXUS AI · Built to bring your ideas together</footer>
+</div>
 <script>
 const modes={
-chat:["AI Chat","Ask anything and explore ideas with your AI assistant.","What would you like to know?","YOUR MESSAGE","Send","You are Nexus AI, a helpful, accurate, friendly assistant. Give clear and useful answers."],
+chat:["AI Chat","Ask anything and explore ideas with your AI assistant.","What would you like to know?","YOUR MESSAGE","Send","You are Nexus AI, a helpful, accurate, friendly assistant. Give clear and useful answers. Format answers clearly using headings and bullet points when helpful."],
 homework:["Homework Helper","Understand schoolwork with clear step-by-step explanations.","Paste your homework question here...","HOMEWORK QUESTION","Help me learn","Act as a patient tutor. Explain the solution step by step in student-friendly language. Help the student understand."],
 writing:["Writing Assistant","Brainstorm, draft, edit, or improve your writing.","Describe your writing task or paste a draft...","WRITING TASK","Help me write","Help with this writing task. Use clear, natural language and follow the requested tone, length, and format."],
 coding:["Coding Assistant","Build, understand, and troubleshoot code.","Describe what you want to build or paste code and an error...","CODING REQUEST","Help with code","Act as an experienced programming assistant. Explain the issue, provide corrected code when useful, and give practical testing steps."],
@@ -28,22 +81,85 @@ translate:["Translator","Translate text while keeping its meaning and tone.","En
 research:["Research Assistant","Explore a topic and organize a useful research plan.","What topic are you researching?","RESEARCH TOPIC","Build research plan","Create a structured research guide with focused questions, key subtopics, search terms, and suggestions for reliable sources. Flag facts that need verification."],
 image:["AI Image Creator","Describe an image and let AI create it.","A cinematic photo of a futuristic city at sunset...","IMAGE DESCRIPTION","Generate image",""]
 };
-let active="chat";const $=id=>document.getElementById(id);
-function choose(id){active=id;document.querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));let m=modes[id];$("heading").textContent=m[0];$("sub").textContent=m[1];$("prompt").placeholder=m[2];$("promptLabel").textContent=m[3];$("run").textContent=m[4]+" ↗";$("prompt").value="";$("out").replaceChildren();$("status").textContent=""}
+let active="chat";
+const $=id=>document.getElementById(id);
+
+function choose(id){
+  active=id;
+  document.querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
+  const m=modes[id];
+  $("heading").textContent=m[0];
+  $("sub").textContent=m[1];
+  $("prompt").placeholder=m[2];
+  $("promptLabel").textContent=m[3];
+  $("run").textContent=m[4]+" ↗";
+  $("prompt").value="";
+  $("out").replaceChildren();
+  $("status").textContent="";
+}
 document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id));
-$("clear").onclick=()=>{$("prompt").value="";$("out").replaceChildren();$("status").textContent=""};
-function getText(r){if(typeof r==="string")return r;if(r?.message?.content){let c=r.message.content;return typeof c==="string"?c:Array.isArray(c)?c.map(x=>x.text||"").join("\\n"):JSON.stringify(c)}function formatAnswer(text){
-  return text
+
+$("clear").onclick=()=>{
+  $("prompt").value="";
+  $("out").replaceChildren();
+  $("status").textContent="";
+};
+
+function getText(r){
+  if(typeof r==="string") return r;
+  if(r?.message?.content){
+    const c=r.message.content;
+    return typeof c==="string" ? c : Array.isArray(c) ? c.map(x=>x.text||"").join("\n") : JSON.stringify(c);
+  }
+  if(r?.text) return r.text;
+  return JSON.stringify(r,null,2);
+}
+
+// Safely formats common Markdown bold markers without allowing HTML injection.
+function formatAnswer(value){
+  const escaped=String(value)
     .replace(/&/g,"&amp;")
     .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+    .replace(/>/g,"&gt;");
+  return escaped
+    .replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>")
+    .replace(/__(.+?)__/gs,"<strong>$1</strong>")
     .replace(/\n/g,"<br>");
-}if(r?.text)return r.text;return JSON.stringify(r,null,2)}
-$("run").onclick=async()=>{let p=$("prompt").value.trim();if(!p){$("status").textContent="Enter a message first.";return}let b=$("run");b.disabled=true;$("status").textContent=active==="image"?"Creating image…":"Thinking…";$("out").textContent="";
-try{if(!window.puter)throw Error("AI service did not load. Check your internet connection and refresh.");
-if(active==="image"){let img=await puter.ai.txt2img(p);$("out").appendChild(img);$("status").textContent="Image created."}
-else{let m=modes[active];let r=await puter.ai.chat([{role:"system",content:m[5]},{role:"user",content:p}],{model:"openai/gpt-5.4-nano"});$("out").textContent=getText(r);$("status").textContent="Answer ready."}}
-catch(e){$("out").innerHTML=formatAnswer(getText(r));
-$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("run").click()});
-</script></body></html>
+}
+
+$("run").onclick=async()=>{
+  const p=$("prompt").value.trim();
+  if(!p){$("status").textContent="Enter a message first.";return;}
+  const b=$("run");
+  b.disabled=true;
+  $("status").textContent=active==="image"?"Creating image…":"Thinking…";
+  $("out").textContent="";
+  try{
+    if(!window.puter) throw new Error("AI service did not load. Check your internet connection and refresh.");
+    if(active==="image"){
+      const img=await puter.ai.txt2img(p);
+      $("out").replaceChildren(img);
+      $("status").textContent="Image created.";
+    }else{
+      const m=modes[active];
+      const r=await puter.ai.chat(
+        [{role:"system",content:m[5]},{role:"user",content:p}],
+        {model:"openai/gpt-5.4-nano"}
+      );
+      $("out").innerHTML=formatAnswer(getText(r));
+      $("status").textContent="Answer ready.";
+    }
+  }catch(e){
+    $("out").textContent="Something went wrong: "+(e?.message||e)+"\n\nIf asked, sign in to Puter and try again.";
+    $("status").textContent="Request failed.";
+  }finally{
+    b.disabled=false;
+  }
+};
+
+$("prompt").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)) $("run").click();
+});
+</script>
+</body>
+</html>
