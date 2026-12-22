@@ -32,11 +32,18 @@ let active="chat";const $=id=>document.getElementById(id);
 function choose(id){active=id;document.querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));let m=modes[id];$("heading").textContent=m[0];$("sub").textContent=m[1];$("prompt").placeholder=m[2];$("promptLabel").textContent=m[3];$("run").textContent=m[4]+" ↗";$("prompt").value="";$("out").replaceChildren();$("status").textContent=""}
 document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id));
 $("clear").onclick=()=>{$("prompt").value="";$("out").replaceChildren();$("status").textContent=""};
-function getText(r){if(typeof r==="string")return r;if(r?.message?.content){let c=r.message.content;return typeof c==="string"?c:Array.isArray(c)?c.map(x=>x.text||"").join("\\n"):JSON.stringify(c)}if(r?.text)return r.text;return JSON.stringify(r,null,2)}
+function getText(r){if(typeof r==="string")return r;if(r?.message?.content){let c=r.message.content;return typeof c==="string"?c:Array.isArray(c)?c.map(x=>x.text||"").join("\\n"):JSON.stringify(c)}function formatAnswer(text){
+  return text
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+    .replace(/\n/g,"<br>");
+}if(r?.text)return r.text;return JSON.stringify(r,null,2)}
 $("run").onclick=async()=>{let p=$("prompt").value.trim();if(!p){$("status").textContent="Enter a message first.";return}let b=$("run");b.disabled=true;$("status").textContent=active==="image"?"Creating image…":"Thinking…";$("out").textContent="";
 try{if(!window.puter)throw Error("AI service did not load. Check your internet connection and refresh.");
 if(active==="image"){let img=await puter.ai.txt2img(p);$("out").appendChild(img);$("status").textContent="Image created."}
 else{let m=modes[active];let r=await puter.ai.chat([{role:"system",content:m[5]},{role:"user",content:p}],{model:"openai/gpt-5.4-nano"});$("out").textContent=getText(r);$("status").textContent="Answer ready."}}
-catch(e){$("out").textContent="Something went wrong: "+(e?.message||e)+"\\n\\nIf asked, sign in to Puter and try again.";$("status").textContent="Request failed."}finally{b.disabled=false}};
+catch(e){$("out").innerHTML=formatAnswer(getText(r));
 $("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("run").click()});
 </script></body></html>
